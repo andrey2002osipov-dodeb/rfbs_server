@@ -30,7 +30,7 @@
   .icon-btn { flex: none; width: 40px; height: 40px; }
 
   /* вкладки — нижняя панель, как в приложениях */
-  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(3, 1fr);
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(4, 1fr);
     gap: 0; padding: 4px 6px calc(4px + env(safe-area-inset-bottom)); border-radius: 0; background: rgba(255, 255, 255, .96);
     backdrop-filter: saturate(1.4) blur(12px); box-shadow: 0 -1px 0 var(--line), 0 -4px 16px rgba(20, 24, 33, .05); }
   .tabs button { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 4px; border-radius: 12px; font-size: 11.5px; min-height: 52px; justify-content: center; }
@@ -141,6 +141,29 @@
   .tpl-h .grow { display: none; }
   .tpl-h .btn { flex: 1; }
   .tplrows tr { background: var(--bg); }
+
+  /* вручную */
+  textarea { font-size: 16px; }
+  #bulkFilter { width: 100%; display: flex; flex-wrap: wrap; border-radius: 14px; }
+  #bulkFilter label { flex: 1 1 30%; text-align: center; }
+  #bulkFilter span { padding: 8px 6px; }
+  #bulkGo, #bulkDeliver { flex: 1; min-height: 50px; font-size: 16px; }
+  /* шапка таблицы на телефоне — только «отметить все» */
+  table.grid#bulkTable thead { display: block; }
+  #bulkTable thead tr { display: flex; align-items: center; }
+  #bulkTable thead th { display: none; }
+  #bulkTable thead th:first-child { display: flex; align-items: center; gap: 10px; width: auto !important; border: 0; padding: 0; text-transform: none; font-size: 14px; }
+  #bulkTable thead th:first-child::after { content: "Отметить все"; }
+  #bulkAll, #bulkTable input[type=checkbox] { width: 22px; height: 22px; min-height: 0; }
+  /* карточка заказа: номер — заголовок, галочка справа от него */
+  #bulkTable tbody tr[data-pn] { position: relative; }
+  #bulkTable tr.sel { background: var(--accent-soft); border-color: #bcd6fd; }
+  #bulkTable tr.sel td { background: none; }
+  #bulkTable tbody tr[data-pn] td:first-child { position: absolute; right: 12px; top: 12px; padding: 0; min-height: 0; }
+  #bulkTable tbody tr[data-pn] td:nth-child(2) { display: block; text-align: left; padding-right: 40px; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 4px; }
+  #bulkTable tbody tr[data-pn] td:nth-child(2)::before { display: none; }
+  #bulkTable td:nth-child(3) { display: block; text-align: left; }
+  #bulkTable td:nth-child(3)::before { display: block; margin-bottom: 2px; }
 
   /* журнал */
   #tab-log .card-h .actions .seg { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }

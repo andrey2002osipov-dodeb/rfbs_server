@@ -16,7 +16,7 @@
     new MutationObserver(run).observe(root, { childList: true, subtree: true });
     run();
   }
-  ['#batchTable', '#ordersTable', '#skipTable', '#tplList'].forEach(sel => {
+  ['#batchTable', '#ordersTable', '#skipTable', '#tplList', '#bulkTable'].forEach(sel => {
     const el = $(sel);
     if (el) watch(el.tagName === 'TABLE' ? el.parentElement : el);
   });
